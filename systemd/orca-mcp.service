@@ -1,0 +1,19 @@
+# Runs the Orca MCP server from ~/orca-mcp. Install steps are in README.md.
+# Your own settings, such as the public host name, go in ~/orca-mcp/config/env, so this file needs no edits.
+[Unit]
+Description=Orca MCP server (full control of this machine for token holders)
+# Orca or Tailscale may come up after this unit, so keep retrying instead of giving up.
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/orca-mcp
+Environment=PATH=%h/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+EnvironmentFile=-%h/orca-mcp/config/env
+ExecStart=/usr/bin/env uv run --frozen --no-dev orca_mcp.py
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=15
+UMask=0077
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Bearer token and call log: never commit
+/config/

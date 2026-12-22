@@ -1,0 +1,15 @@
+# Publishes the Orca MCP server through your Cloudflare tunnel, set up in ~/.cloudflared/orca-mcp.yml.
+# Install steps are in README.md.
+[Unit]
+Description=Cloudflare tunnel for the Orca MCP server
+StartLimitIntervalSec=0
+
+[Service]
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env cloudflared tunnel --no-autoupdate --config %h/.cloudflared/orca-mcp.yml run
+Restart=always
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=default.target
